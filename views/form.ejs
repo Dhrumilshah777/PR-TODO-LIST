@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo list</title>
+<style>
+   
+body {
+    font-family: Arial, sans-serif;
+    background: #0e0f26; 
+    margin: 0;
+    padding: 40px 0;
+}
+
+
+.container {
+    width: 700px;
+    margin: auto;
+    background: #1a1b3a;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.5);
+}
+
+
+.title {
+    margin: 0;
+    text-align: center;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+
+.card {
+    background: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #2a2c52;
+    color: #fff;
+    margin-bottom: 12px;
+    outline: none;
+    font-size: 15px;
+}
+
+
+label {
+    color: #c9c9c9;
+    margin-bottom: 4px;
+    display: block;
+    font-size: 14px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: white; 
+    border: none;
+    color: #2a2c52;
+    font-size: 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #2a2c52;
+    color: white;
+}
+
+
+.subtitle {
+    color: white;
+    margin-top: 25px;
+    font-size: 20px;
+}
+
+
+.table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+
+.table th {
+    color: #b9b9b9;
+    text-align: left;
+    padding-bottom: 8px;
+    font-weight: normal;
+    font-size: 14px;
+}
+
+.table tr{
+    background: #2a2c52;
+    border-radius: 14px;
+}
+.heading{
+    border-radius: 20px;
+}
+.table tr td:first-child {
+    border-radius: 12px 0 0 12px;
+}
+.table tr td:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+.table td {
+    padding: 14px;
+    color: white;
+}
+
+.edit {
+    color: yellow;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.delete {
+    color: #ff4d4d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.edit:hover, .delete:hover {
+    opacity: 0.7;
+}
+
+.table tr:hover {
+    background: #34376b;
+    transition: 0.2s;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="title">My To-do List</h1>
+
+    <div class="card">
+        <form action="/insertData" method="POST">
+            <input type="hidden" name="updateId" value="<%= task ? task.taskNumber : '' %>">
+
+            <label>ID</label>
+            <input type="number" name="taskNumber" required 
+                   value="<%= task ? task.taskNumber : '' %>">
+
+
+            <label>Name</label>
+            <input type="text" name="assignedTo" required
+                   value="<%= task ? task.assignedTo : '' %>">
+                   
+            <label>Task </label>
+            <input type="text" name="taskName" required
+                   value="<%= task ? task.taskName : '' %>">
+
+            <button type="submit" class="btn">
+                <%= task ? "Update Task" : "➕Add Task" %>
+            </button>
+        </form>
+    </div>
+
+    <h2 class="subtitle">Tasks List</h2>
+
+    <table class="table">
+        <tr >
+            <th style="border-top-left-radius: 14px;border-bottom-left-radius: 10px;">ID</th>
+            <th>Name</th>
+            <th>Task</th>
+            <th style="border-bottom-right-radius: 10px;border-top-right-radius: 10px;">Actions</th>
+        </tr>
+
+        <% tasks.forEach(t => { %>
+        <tr>
+            <td><%= t.taskNumber %></td>
+            <td><%= t.assignedTo %></td>
+            <td><%= t.taskName %></td>
+            <td>
+                <a class="edit" href="/updateData?taskNumber=<%= t.taskNumber %>">✏️</a>
+                |
+                <a class="delete" href="/deleteData?taskNumber=<%= t.taskNumber %>">🗑️</a>
+            </td>
+        </tr>
+        <% }) %>
+
+    </table>
+
+</div>
+
+</body>
+</html>
